@@ -1,22 +1,28 @@
 from pathlib import Path
 
-ENTRY = "I was mid-argument with a Victorian ghost about property taxes and couldn't leave him on read."
+MAX_LENGTH = 120
+ENTRY = "I hit snooze once and accidentally fast-traveled to noon."
+
+
+def validate(entry: str) -> str:
+    """Ensure the entry is a non-empty single line of at most MAX_LENGTH characters."""
+    if (
+        not isinstance(entry, str)
+        or not entry.strip()
+        or len(entry) > MAX_LENGTH
+        or "\n" in entry
+        or "\r" in entry
+    ):
+        raise ValueError(f"ENTRY must be a non-empty single line of at most {MAX_LENGTH} characters.")
+    return entry
 
 
 def main() -> None:
-    if (
-        not isinstance(ENTRY, str)
-        or not ENTRY.strip()
-        or len(ENTRY) > 120
-        or "\n" in ENTRY
-        or "\r" in ENTRY
-    ):
-        raise ValueError("ENTRY must be a non-empty single line of at most 120 characters.")
-
-    print(ENTRY)
+    line = validate(ENTRY)
+    print(line)
 
     try:
-        Path("/output/entry.txt").write_text(f"{ENTRY}\n", encoding="utf-8")
+        Path("/output/entry.txt").write_text(f"{line}\n", encoding="utf-8")
     except OSError:
         pass
 
